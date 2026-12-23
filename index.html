@@ -81,7 +81,6 @@
       font-size: clamp(2.4rem, 6vw, 3.6rem);
       line-height: 1.05;
       margin: 0 0 12px;
-      letter-spacing: 0.01em;
     }
 
     .subtitle {
@@ -140,7 +139,7 @@
       background: var(--bg-2);
       border: 1px solid var(--line);
       border-radius: 4px;
-      padding: 10px 10px 14px;
+      padding: 10px 10px 12px;
       transition: transform 0.25s ease, border-color 0.25s ease;
     }
 
@@ -158,27 +157,45 @@
       filter: contrast(1.05) saturate(0.82) sepia(0.12);
     }
 
-    .caption { margin-top: 10px; font-size: 0.78rem; color: var(--paper-dim); }
+    .deco {
+      margin-top: 10px;
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
 
-    .reasons {
+    .quotes {
       display: grid;
-      gap: 10px;
+      gap: 12px;
       margin-bottom: 42px;
     }
 
-    .reason {
-      display: grid;
-      grid-template-columns: 44px 1fr;
-      gap: 12px;
-      align-items: baseline;
-      padding: 14px 16px;
-      background: rgba(28, 32, 36, 0.75);
+    .quote-card {
+      background: rgba(28, 32, 36, 0.8);
       border: 1px solid var(--line);
+      border-left: 3px solid var(--crimson);
       border-radius: 4px;
-      font-size: 0.88rem;
+      padding: 16px 18px;
     }
 
-    .num { color: var(--accent); font-size: 0.8rem; }
+    .quote-card blockquote {
+      margin: 0 0 8px;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.25rem;
+      font-style: italic;
+      color: var(--paper);
+    }
+
+    .quote-src {
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
 
     .closing {
       border: 1px solid var(--line);
@@ -203,7 +220,6 @@
     }
 
     button:hover { background: rgba(184, 139, 90, 0.16); }
-    button:focus-visible { outline: 2px solid var(--paper); outline-offset: 3px; }
 
     #secret {
       display: none;
@@ -212,13 +228,6 @@
       font-size: 1.4rem;
       font-style: italic;
       color: var(--paper);
-    }
-
-    #secret.is-visible { display: block; }
-
-    @media (max-width: 480px) {
-      body { padding: 28px 14px 56px; }
-      .letter { padding: 26px 22px; }
     }
   </style>
 </head>
@@ -232,13 +241,12 @@
 
     <header>
       <h1>Para Chelly</h1>
-      <p class="subtitle">Entre tanto ruido, hay personas que se quedan como una luz de café a medianoche.</p>
+      <p class="subtitle">Un nombre anotado al margen mientras el resto sigue de largo.</p>
     </header>
 
     <section class="letter">
-      <div class="letter-meta">Nota abierta · Sin fecha de caducidad</div>
-      <p>Chelly,</p>
-      <p>Si este lugar existiera en otro mapa, sería el café donde siempre hay una mesa libre para los dos. Gracias por estar en los días claros y en los que pesan más de la cuenta.</p>
+      <div class="letter-meta">Anexo Navidad · Borrador final</div>
+      <p>Feliz Navidad, Chelly. No sabía qué regalarte, pero sabía que quería que fuera algo que tuviera tiempo y esfuerzo. Archívalo donde quieras, pero quédate con esto: gracias por aguantarme y por estar.</p>
       <p class="sign">— Hassan</p>
     </section>
 
@@ -246,40 +254,45 @@
     <section class="gallery">
       <figure class="frame">
         <img src="foto1.jpg" alt="Fotograma 1">
-        <figcaption class="caption">01 · El inicio de algo que no se planea.</figcaption>
+        <div class="deco" aria-hidden="true">╾𓉹 ܸ  ַ ⎯  ݊ 𝐧𝐨𝐜𝐭─  ㈮  ━━┄┈╆</div>
       </figure>
       <figure class="frame">
         <img src="foto2.jpg" alt="Fotograma 2">
-        <figcaption class="caption">02 · Conversaciones que se alargan.</figcaption>
+        <div class="deco" aria-hidden="true">╆┄┈━━  c͟h͟e͟l͟l͟y͟  𖣠  ֱֹׅ  ⎯ ╾</div>
       </figure>
       <figure class="frame">
         <img src="foto3.jpg" alt="Fotograma 3">
-        <figcaption class="caption">03 · Seguimos aquí.</figcaption>
+        <div class="deco" aria-hidden="true">[ 01 ] ━━━ 𑁦 ㉎  n͟o͟t͟a͟  ╌╌ ╄</div>
       </figure>
     </section>
 
-    <h2>Lo que no cambia</h2>
-    <section class="reasons">
-      <div class="reason"><span class="num">01</span><span>Que tu presencia baja el volumen del mundo.</span></div>
-      <div class="reason"><span class="num">02</span><span>Que no hace falta explicar todo para entenderse.</span></div>
-      <div class="reason"><span class="num">03</span><span>Que contigo siempre vale la pena quedarse.</span></div>
+    <h2>Citas · Johan Liebert</h2>
+    <section class="quotes">
+      <article class="quote-card">
+        <blockquote>"En este mundo no hay nada que sea absolutamente igual."</blockquote>
+        <div class="quote-src">Monster · Archivo 01</div>
+      </article>
+      <article class="quote-card">
+        <blockquote>"Todos somos iguales, al menos en el momento de morir."</blockquote>
+        <div class="quote-src">Monster · Archivo 02</div>
+      </article>
+      <article class="quote-card">
+        <blockquote>"El único momento en que todos somos iguales es frente a la nada."</blockquote>
+        <div class="quote-src">Monster · Archivo 03</div>
+      </article>
     </section>
 
     <section class="closing">
       <div>Última página del expediente</div>
-      <button type="button" aria-controls="secret" aria-expanded="false">Abrir nota</button>
+      <button type="button" onclick="openNote()">Abrir nota</button>
       <div id="secret">No importa el rumbo, Chelly: siempre tienes un lugar de mi lado.</div>
     </section>
   </main>
 
   <script>
-    const noteButton = document.querySelector('button[aria-controls="secret"]');
-    const secretNote = document.getElementById('secret');
-
-    noteButton.addEventListener('click', () => {
-      const isVisible = secretNote.classList.toggle('is-visible');
-      noteButton.setAttribute('aria-expanded', String(isVisible));
-    });
+    function openNote() {
+      document.getElementById('secret').style.display = 'block';
+    }
   </script>
 </body>
 </html>
